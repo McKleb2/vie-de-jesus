@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La vie de Jésus en 365 jours</title>
+<meta name="claude:search" content="Application de lecture quotidienne en français pour 2027 : les quatre Évangiles dans l'ordre chronologique et les pages du livre Jésus-Christ. Une page d'accueil présente le projet et ses étapes. On lit ou on écoute le texte du jour, on prend des notes écrites ou audio, on surligne, on parcourt librement les livres par chapitre et on suit sa progression sur un calendrier. Grand paysage illustré en tête, tons vert profond et lumière d'aube. Plan de lecture biblique, méditation quotidienne.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a26">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vie de Jésus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Lisez, écoutez et méditez chaque jour la vie de Jésus. Les quatre Évangiles dans l’ordre chronologique, tout au long de 2027.">
+<meta property="og:title" content="La vie de Jésus en 365 jours">
+<meta property="og:description" content="Lisez, écoutez et méditez chaque jour la vie de Jésus, tout au long de 2027.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;font-style:italic;src:url(fonts/literata-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10211d,#e4eee9);--doux:light-dark(#51625c,#a3b8b0);--champ:light-dark(#edf3ee,#142a25);--trait:light-dark(#cfdcd3,#2a443d);--vert:light-dark(#0d4238,#8fd3bd);--surVert:light-dark(#fff,#08211b);--or:#f3bd4a;--marque:light-dark(#fde9b3,#5a4513);--dit:light-dark(#cfe8dd,#1f4d42);--rouge:light-dark(#b3261e,#ff9b90);--nuit:#0b2a26;--t:19px;--g:max(18px,env(safe-area-inset-left,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=clair]{color-scheme:light}:root[data-mode=sombre]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:10px}
+a{color:var(--vert)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+.b{background:var(--vert);color:var(--surVert);font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.b2{background:var(--champ);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.large{max-width:1160px;margin-inline:auto;padding-inline:var(--g)}
+.rang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pt{font-size:14px;color:var(--doux)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-jour" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2.500-9-2.500v14c4 0 7 .5 9 2.500 2-2 5-2.500 9-2.500v-14c-4 0-7 .5-9 2.500zm0 0v14"/></symbol>
+<symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 11.500L12 4l9 7.500M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-livres" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM8 4h4v16H8zM13.500 5l4-1 3.500 15-4 1z"/></symbol>
+<symbol id="i-inst" viewBox="0 0 24 24"><path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M4 16v4h16v-4"/></symbol>
+<symbol id="i-part" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.500 2.500L16 13"/></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+<symbol id="i-regl" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-av" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7" stroke-width="2.600"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/></symbol>
+</svg>
+
+<style>
+nav{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--trait);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px))}
+nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;font-size:13px;font-weight:600;color:var(--doux);padding:0}
+nav button[aria-current]{color:var(--vert)}
+nav button[aria-current] .ic{stroke-width:2.600}
+@media(min-width:900px){nav{inset:0 auto 0 0;width:104px;grid-template-columns:1fr;align-content:center;gap:14px;border:0;border-right:1px solid var(--trait)}nav button{min-height:66px}body{padding-left:104px;padding-bottom:90px}}
+</style>
+<nav aria-label="Navigation">
+<button data-vue="accueil"><svg class="ic"><use href="#i-accueil"/></svg>Accueil</button>
+<button data-vue="jour"><svg class="ic"><use href="#i-jour"/></svg>Lecture</button>
+<button data-vue="plan"><svg class="ic"><use href="#i-plan"/></svg>Plan</button>
+<button data-vue="livres"><svg class="ic"><use href="#i-livres"/></svg>Livres</button>
+<button data-vue="notes"><svg class="ic"><use href="#i-notes"/></svg>Notes</button>
+<button data-vue="options"><svg class="ic"><use href="#i-regl"/></svg>Réglages</button>
+</nav>
+
+<style>
+body:has(#v-accueil:not([hidden])){background:var(--nuit)}#v-accueil{background:var(--bg)}
+#une{position:relative;background:#1b4f7a;color:#fff;overflow:hidden;min-height:min(760px,94vh);display:flex}
+#une>svg{position:absolute;inset:0;width:100%;height:100%}
+#une .large{position:relative;width:100%;display:flex;flex-direction:column;padding-block:calc(22px + env(safe-area-inset-top,0px)) 40px}
+.logos{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.eglise{display:flex;align-items:center;gap:12px;font-weight:650;font-size:16px;line-height:1.25}
+.eglise img{width:58px;height:52px;flex:none}
+.voix{display:block;background:#070910;border-radius:10px;padding:9px 14px;width:190px;color:#fff;text-align:center;font-size:13px;line-height:1.3}
+.voix img{display:block;width:100%;height:auto;margin-bottom:2px}
+#une .mots{margin-block:auto;padding-block:44px;max-width:600px}
+#une .large{z-index:1}
+@media(min-width:700px){#une::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 760px 400px at 220px 50%,rgba(14,48,80,.86),rgba(14,48,80,.74) 58%,rgba(14,48,80,0))}}
+#une .slogan{font:italic 600 clamp(27px,3.800vw,40px)/1.2 Literata,Georgia,serif;margin:0 0 14px}
+#une h1{font-size:clamp(42px,6.800vw,76px);font-weight:800;line-height:1;letter-spacing:-.02em}
+#une p.intro{font-size:18px;max-width:34em;margin:20px 0 26px}
+#une .b{background:var(--or);color:#1d1602;padding-inline:22px;min-height:52px;font-size:17px}
+#une .b2{background:rgba(5,25,40,.62);color:#fff;min-height:52px;font-size:17px;padding-inline:20px}
+@media(max-width:699px){#une{min-height:790px;background:#1b4f7a}#une>svg{inset:auto 0 0 -58%;width:158%;height:330px}#une .mots{margin-block:0;padding-block:36px 230px}.voix{width:150px;padding:7px 9px;white-space:nowrap}.eglise{font-size:15px;gap:9px}.eglise img{width:47px;height:42px}}
+.bande{padding-block:clamp(48px,7vw,88px)}
+.bande h2{font-size:clamp(28px,4vw,42px);font-weight:750;max-width:20ch}
+.duo{display:grid;gap:26px}
+@media(min-width:900px){.duo{grid-template-columns:1fr 1.150fr;gap:64px}}
+.duo p{font-size:18px;margin:0 0 16px;max-width:60ch}
+#chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 20px;margin-top:44px;border-top:3px solid var(--vert);padding-top:24px}
+@media(min-width:760px){#chiffres{grid-template-columns:repeat(4,1fr)}}
+#chiffres b{display:block;font-size:clamp(38px,5vw,60px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--vert)}
+#chiffres span{display:block;margin-top:6px;max-width:20ch}
+#voyage{background:var(--champ)}
+#voyage .tete{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+#voyage .tete button{background:var(--bg);width:48px;height:48px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
+#etapes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(var(--g),calc((100% - 1160px)/2 + var(--g))) 14px;scroll-padding-inline:max(var(--g),calc((100% - 1160px)/2 + var(--g)))}
+#etapes button{flex:0 0 min(300px,78vw);scroll-snap-align:start;text-align:left;padding:0;background:var(--bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;line-height:1.35}
+#etapes svg{display:block;width:100%;height:190px;flex:none}
+#etapes .vl,#etapes .vh{display:none}
+#etapes div{padding:14px 16px 18px}
+#etapes b{display:block;font-size:18px;line-height:1.25}
+#etapes span{display:block;color:var(--doux);font-size:15px;margin-top:4px}
+#jourtype{display:grid;gap:0 44px;margin-top:30px}
+@media(min-width:760px){#jourtype{grid-template-columns:1fr 1fr}}
+#jourtype div{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--trait)}
+#jourtype i{width:52px;height:52px;border-radius:14px;background:var(--vert);color:var(--surVert);display:grid;place-items:center}
+#jourtype i .ic{width:26px;height:26px}
+#jourtype h3{font-size:20px}
+#jourtype p{margin:5px 0 0}
+#install{background:var(--champ)}
+.guide{display:grid;gap:14px;justify-items:start;width:100%}
+.guide h3{font-size:20px}
+.guide ol{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;gap:12px;width:100%}
+.guide li{counter-increment:e;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;font-size:17px}
+.guide li::before{content:counter(e);width:36px;height:36px;border-radius:50%;background:var(--vert);color:var(--surVert);display:grid;place-items:center;font-weight:700}
+.guide li div{padding-top:5px}
+.guide li .ic{vertical-align:-4px}
+.guide p{margin:0;max-width:60ch}
+.guide .b,.guide .b2{min-height:50px;padding-inline:20px}
+#install .guide .b2{background:var(--bg)}
+.guide details{width:100%}.guide summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+.guide details ol{margin-block:6px 18px}
+#promesse{background:var(--or);color:#1d1602;text-align:center}
+#promesse p{font:600 clamp(28px,5vw,54px)/1.16 Literata,Georgia,serif;margin:0 auto;max-width:19ch;text-wrap:balance}
+#promesse span{display:block;margin-top:18px;font-weight:600}
+#pied{background:var(--nuit);color:#fff}
+#pied h2{color:#fff}
+#pied .b{background:var(--or);color:#1d1602;min-height:52px;padding-inline:22px;font-size:17px}
+#pied .b2{background:rgba(255,255,255,.14);color:#fff;min-height:52px;padding-inline:20px;font-size:17px}
+#pied .logos{margin-top:56px;border-top:1px solid rgba(255,255,255,.25);padding-top:26px;flex-wrap:wrap}
+#pied .slogan{font:italic 600 21px/1.2 Literata,Georgia,serif;margin:0}
+</style>
+<main id="v-accueil" class="vue" hidden>
+<header id="une"><svg id="scene-une" viewBox="0 0 1200 430" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+<div class="large">
+<div class="logos"><div class="eglise"><img src="logo-adventiste.svg" alt=""><span>Église adventiste<br>du septième jour</span></div><div class="voix"><img src="logo-unevoix27.png" alt="UneVoix27">Une mission pour tous</div></div>
+<div class="mots"><p class="slogan">Toutes choses nouvelles</p><h1>La vie de Jésus en 365 jours</h1><p class="intro">Tout au long de 2027, passez chaque jour un moment avec Jésus, de l’annonce de sa naissance à son retour vers le Père.</p><div class="rang"><button class="b" data-commence><svg class="ic"><use href="#i-jour"/></svg><span>Commencer la lecture</span></button><button class="b2" data-aller="plan">Voir le plan de l’année</button><button class="b2" data-inst data-verinst hidden><svg class="ic"><use href="#i-inst"/></svg>Installer</button></div></div>
+</div></header>
+
+<section class="bande"><div class="large">
+<div class="duo"><h2>Une année pour suivre Jésus pas à pas</h2><div><p>Ce plan rassemble les quatre Évangiles dans l’ordre chronologique. Matthieu, Marc, Luc et Jean s’y répondent, et l’histoire de Jésus se déroule comme un seul récit.</p><p>Les passages s’accompagnent des pages correspondantes du livre <em>Jésus-Christ</em>, d’Ellen G. White. À la fin de l’année, vous aurez lu les quatre Évangiles et <em>Jésus-Christ</em> dans leur intégralité.</p><p>Le projet est proposé par l’Église adventiste, Secteur Nord-Ouest Basse-Terre, dans le programme UneVoix27.</p></div></div>
+<div id="chiffres"><div><b>365</b><span>lectures, une par jour</span></div><div><b>89</b><span>chapitres des Évangiles</span></div><div><b>87</b><span>chapitres de Jésus-Christ</span></div><div><b>7 min</b><span>par jour en moyenne, à voix haute</span></div></div>
+</div></section>
+
+<section class="bande" id="voyage"><div class="large tete"><h2>Le chemin de l’année</h2><div class="rang" style="flex-wrap:nowrap"><button id="et-av" aria-label="Étapes précédentes"><svg class="ic"><use href="#i-ar"/></svg></button><button id="et-ap" aria-label="Étapes suivantes"><svg class="ic"><use href="#i-av"/></svg></button></div></div><div id="etapes" tabindex="0" role="group" aria-label="Étapes de l’année"></div></section>
+
+<section class="bande"><div class="large"><h2>Votre rendez-vous de chaque jour</h2>
+<div id="jourtype"><div><i><svg class="ic"><use href="#i-jour"/></svg></i><section><h3>Lisez</h3><p>Le passage du jour s’ouvre tout seul, à la taille de texte qui vous convient.</p></section></div><div><i><svg class="ic"><use href="#i-play"/></svg></i><section><h3>Écoutez</h3><p>Le texte est lu à voix haute, et la phrase en cours est mise en couleur.</p></section></div><div><i><svg class="ic"><use href="#i-mic"/></svg></i><section><h3>Notez</h3><p>Écrivez une pensée, une prière, ou enregistrez-la avec votre voix.</p></section></div><div><i><svg class="ic"><use href="#i-plan"/></svg></i><section><h3>Avancez</h3><p>Marquez vos lectures, retrouvez vos notes et rattrapez un jour manqué.</p></section></div></div>
+</div></section>
+
+<section class="bande" id="install" data-inst hidden><div class="large duo"><div><h2>Gardez l’application sur votre appareil</h2><p style="margin-top:16px">Elle s’installe gratuitement, sans passer par un magasin d’applications. Elle s’ouvre ensuite d’un seul geste, même sans connexion.</p></div><div class="guide"></div></div></section>
+
+<section class="bande" id="promesse"><div class="large"><p>« Voici, je fais toutes choses nouvelles. »</p><span>Apocalypse 21.5</span></div></section>
+
+<footer class="bande" id="pied"><div class="large"><h2 style="margin-bottom:22px">Prêt à marcher avec lui ?</h2><div class="rang"><button class="b" data-commence><svg class="ic"><use href="#i-jour"/></svg><span>Commencer la lecture</span></button><button class="b2" data-aller="livres">Parcourir les livres</button></div>
+<div class="logos"><div class="eglise"><img src="logo-adventiste.svg" alt=""><span>Église adventiste<br>du septième jour</span></div><p class="slogan">Toutes choses nouvelles</p><div class="voix"><img src="logo-unevoix27.png" alt="UneVoix27">Une mission pour tous</div></div></div></footer>
+</main>
+
+<style>
+#ciel{position:relative;background:var(--nuit);color:#fff;overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.vh{display:none}@media(max-width:699px){.vh{display:block}.vl{display:none}}
+#ciel .large{position:relative;width:100%;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#ciel h1 span{display:inline-block;white-space:nowrap}
+#ciel h1{font-size:clamp(25px,calc(5vw + 7px),50px);font-weight:750;line-height:1.05;margin-top:6px;max-width:20ch}
+#titreapp{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:650;font-size:15px;min-height:44px}
+#titreapp div{display:flex}
+#ciel button{color:#fff}
+#titreapp .rond{background:rgba(5,25,22,.45);width:44px;padding:0;display:grid;place-items:center;border-radius:50%;margin-left:8px}
+#date{margin:18px 0 0;font-size:17px;font-weight:600}
+#section{margin:8px 0 0;font-size:15px;opacity:.95}
+#gestes{margin-top:18px;padding-bottom:24px}
+#gestes .b{background:var(--or);color:#1d1602;padding-inline:20px}
+#gestes .b2{background:rgba(5,25,22,.62)}
+#gestes [aria-pressed=true]{background:#fff;color:#0d4238!important}
+@media(max-width:699px){#ciel{min-height:560px}#scene{inset:auto 0 0 -58%;width:158%;height:320px}}
+#semaine{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-block:12px}
+#semaine button{display:grid;justify-items:center;gap:3px;padding:4px 0;font-size:13px;color:var(--doux);min-height:62px;align-content:center}
+#semaine b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:var(--ink);background:var(--champ)}
+#semaine .lu b{background:var(--vert);color:var(--surVert)}
+#semaine [aria-current] b{outline:3px solid var(--or);outline-offset:2px}
+#semaine .vide{visibility:hidden}
+#avis{background:var(--champ);padding:12px 16px;border-radius:12px;margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+#colonnes{display:grid;gap:34px;padding-top:16px}
+@media(min-width:1000px){#colonnes{grid-template-columns:minmax(0,1fr) 340px;gap:56px}#cahier{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}}
+#texte{font-family:Literata,Georgia,serif;font-size:var(--t);line-height:1.68;max-width:36em}
+#texte h2,.txtl h2{font:700 clamp(23px,3vw,28px)/1.2 Figtree,system-ui,sans-serif;margin:38px 0 12px}
+#texte>section:first-child h2,.txtl>section:first-child h2{margin-top:6px}
+#texte h3,.txtl h3{font-size:1.18em;margin:1.500em 0 .5em}
+#texte p,.txtl p{margin:0 0 .8em;text-wrap:pretty}
+#texte .base,.txtl .base{font-style:italic;color:var(--doux)}
+.v{cursor:pointer;border-radius:4px}
+.v sup{font:600 13px/1 Figtree,sans-serif;color:var(--doux);margin-right:4px}
+.v.sel{outline:2px solid var(--vert);outline-offset:3px}
+.v.m{background:var(--marque);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-k].dit{background:var(--dit);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.finl{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;border-top:1px solid var(--trait);padding-top:20px;font-family:Figtree,sans-serif}
+#cahier h2{font-size:22px;margin-bottom:10px}
+#note{width:100%;min-height:170px;resize:vertical;border:1px solid var(--trait);border-radius:12px;padding:14px;background:var(--bg);line-height:1.55;field-sizing:content}
+.pistes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.pistes button{font-size:14px;background:var(--champ);text-align:left;padding:8px 12px;line-height:1.3}
+#cahier h3{font-size:17px;margin:20px 0 10px}
+.son{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:4px 6px;padding:10px 0;border-top:1px solid var(--trait)}
+.son audio{width:100%;height:42px}
+.son .pt{grid-column:1/-1}
+.son button{padding:0;display:grid;place-items:center}
+#prise{display:flex;align-items:center;gap:12px;background:var(--champ);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+#prise i{flex:1;height:8px;border-radius:4px;background:var(--trait);overflow:hidden}
+#prise i::before{content:"";display:block;height:100%;width:var(--n,2%);background:var(--rouge)}
+#prise button{background:var(--rouge);color:var(--bg)}
+</style>
+<main id="v-jour" class="vue" hidden>
+<header id="ciel">
+<svg id="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="large">
+<div id="titreapp"><span>La vie de Jésus en 365 jours</span><div><button class="rond" id="veille" aria-label="Jour précédent"><svg class="ic"><use href="#i-ar"/></svg></button><button class="rond" id="demain" aria-label="Jour suivant"><svg class="ic"><use href="#i-av"/></svg></button></div></div>
+<p id="date">2027</p>
+<h1 id="refs">Lecture du jour</h1>
+<p id="section">Ouverture du plan de lecture…</p>
+<div id="gestes" class="rang"><button class="b" id="ecouter"><svg class="ic"><use href="#i-play"/></svg><span>Écouter</span></button><button class="b2" id="lu" aria-pressed="false"><svg class="ic"><use href="#i-ok"/></svg><span>Marquer comme lu</span></button></div>
+</div>
+</header>
+<div class="large">
+<div id="semaine" role="group" aria-label="Semaine"></div>
+<div id="avis" hidden></div>
+<div id="colonnes">
+<article id="texte" aria-live="off"></article>
+<aside id="cahier" aria-label="Notes du jour">
+<h2>Mes notes du jour</h2>
+<textarea id="note" aria-label="Note écrite du jour" placeholder="Ce que je retiens, une prière, une question…"></textarea>
+<p class="pt" id="etatnote" style="margin:4px 0 0" role="status"></p>
+<div class="pistes" id="pistes"></div>
+<h3>Notes audio</h3>
+<div id="prise" hidden><span id="chrono">0:00</span><i></i><button id="arret"><svg class="ic"><use href="#i-stop"/></svg></button></div>
+<div class="rang"><button class="b" id="enreg"><svg class="ic"><use href="#i-mic"/></svg>Enregistrer</button><button class="b2" id="importer">Importer un audio</button></div>
+<input type="file" id="fichieraudio" accept="audio/*" hidden>
+<p class="pt" id="etataudio" role="status"></p>
+<div id="sons"></div>
+</aside>
+</div>
+</div>
+</main>
+
+<style>
+.vue>.large{padding-top:calc(28px + env(safe-area-inset-top,0px))}
+#v-jour>.large{padding-top:0}
+.vue h1{font-size:clamp(30px,4vw,42px)}
+#bilan{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--trait);border-block:1px solid var(--trait);margin:20px 0}
+#bilan div{background:var(--bg);padding:14px 10px 14px 0}
+#bilan div+div{padding-left:14px}
+#bilan b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+#bilan span{font-size:14px;color:var(--doux)}
+.cherche{display:flex;align-items:center;gap:10px;border:1px solid var(--trait);border-radius:12px;padding:0 14px;background:var(--bg)}
+.cherche input{flex:1;border:0;background:none;min-height:50px;outline:0}
+.cherche:focus-within{outline:3px solid var(--or);outline-offset:1px}
+#mois{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 40px;margin-top:26px}
+#mois h2{font-size:20px;margin-bottom:8px}
+.grille{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grille span{font-size:13px;color:var(--doux)}
+.grille button{padding:0;aspect-ratio:1;min-height:0;border-radius:8px;background:var(--champ);position:relative;font-variant-numeric:tabular-nums;font-size:15px}
+.grille .lu{background:var(--vert);color:var(--surVert);font-weight:650}
+.grille .auj{outline:3px solid var(--or);outline-offset:-1px}
+.grille .n::after{content:"";position:absolute;bottom:4px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--or)}
+.liste button,.res{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;width:100%;text-align:left;padding:11px 0;border-radius:0;border-bottom:1px solid var(--trait);align-items:baseline}
+.res b,.liste b{font-variant-numeric:tabular-nums;font-weight:650}
+.res p,.carnet p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--marque);color:inherit}
+.seg{display:inline-flex;background:var(--champ);border-radius:12px;padding:3px}
+.seg button{min-height:40px}
+.seg [aria-pressed=true]{background:var(--bg);font-weight:650}
+.carnet{border-top:1px solid var(--trait);padding:18px 0}
+.carnet h2{font-size:19px;margin-bottom:6px}
+.carnet h2 button{padding:0;min-height:0;font-weight:700;color:var(--vert);text-align:left}
+.carnet blockquote{margin:8px 0;padding:8px 12px;background:var(--marque);border-radius:8px;font-family:Literata,serif}
+.reg{display:grid;gap:12px;padding:24px 0;border-top:1px solid var(--trait)}
+@media(min-width:760px){.reg{grid-template-columns:260px 1fr;gap:36px}}
+.reg h2{font-size:20px}
+.reg>div{display:grid;gap:14px;justify-items:start}
+.reg p{margin:0;max-width:62ch}
+.reg label{display:grid;gap:6px;width:100%;max-width:440px;font-weight:600}
+.reg select,.reg input[type=time]{min-height:46px;border:1px solid var(--trait);border-radius:10px;background:var(--bg);padding:0 12px;width:100%}
+input[type=range]{accent-color:var(--vert);width:100%;height:32px}
+progress{width:100%;max-width:440px;height:10px;accent-color:var(--vert)}
+</style>
+<main id="v-plan" class="vue" hidden><div class="large">
+<h1>Mon année avec Jésus</h1>
+<div id="bilan"></div>
+<label class="cherche"><svg class="ic"><use href="#i-loupe"/></svg><input id="q" type="search" placeholder="Jean 3, 14 août, bon berger…" aria-label="Chercher un passage, une date ou des mots"></label>
+<div id="resultats" aria-live="polite"></div>
+<div id="calendrier">
+<div class="rang" style="margin-top:18px;justify-content:space-between"><div class="seg" role="group" aria-label="Affichage"><button data-aff="cal" aria-pressed="true">Calendrier</button><button data-aff="liste" aria-pressed="false">Liste</button></div><button class="b2" id="allerauj">Aller à aujourd’hui</button></div>
+<div id="mois"></div>
+</div>
+</div></main>
+
+<style>
+#rayons{display:grid;gap:44px;margin-top:26px}
+#rayons h2{font-size:24px;margin-bottom:4px}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:12px}
+.chap button{padding:0;min-height:50px;background:var(--champ);font-weight:600;font-variant-numeric:tabular-nums}
+.sommaire{columns:2 340px;column-gap:44px;margin-top:12px}
+.sommaire button{display:grid;grid-template-columns:40px 1fr auto;gap:10px;width:100%;text-align:left;padding:11px 0;border-radius:0;border-bottom:1px solid var(--trait);break-inside:avoid;line-height:1.35}
+.sommaire b{color:var(--vert);font-variant-numeric:tabular-nums}
+.sommaire span:last-child{color:var(--doux);font-size:14px}
+.obtenir{background:var(--champ);border-radius:16px;padding:22px;margin-top:14px;display:grid;gap:14px;justify-items:start;font:16px/1.55 Figtree,sans-serif}
+.obtenir h3{font:700 21px/1.2 Figtree,sans-serif!important;margin:0!important}
+.obtenir p{margin:0!important}
+.obtenir ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.obtenir a.b,.obtenir a.b2{min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none}
+.obtenir a.b{color:var(--surVert)}.obtenir .b2{background:var(--bg);color:var(--ink)}
+#tetelibre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.txtl{font-family:Literata,Georgia,serif;font-size:var(--t);line-height:1.68;max-width:36em}
+</style>
+<main id="v-livres" class="vue" hidden><div class="large">
+<div id="biblio"><h1>Les livres</h1><p style="max-width:60ch;font-size:18px;margin:10px 0 0">Lisez ou écoutez librement, en dehors du plan de l’année.</p><div id="rayons"></div></div>
+<div id="libre" hidden><div id="tetelibre"><button class="b2" id="retourlivres"><svg class="ic"><use href="#i-ar"/></svg>Tous les livres</button><button class="b" id="ecouter2"><svg class="ic"><use href="#i-play"/></svg><span>Écouter</span></button></div><article id="texte2" class="txtl"></article></div>
+</div></main>
+
+<main id="v-notes" class="vue" hidden><div class="large">
+<div class="rang" style="justify-content:space-between"><h1>Mon carnet</h1><button class="b2" id="exptxt">Exporter en texte</button></div>
+<label class="cherche" style="margin:18px 0"><svg class="ic"><use href="#i-loupe"/></svg><input id="qn" type="search" placeholder="Chercher dans mes notes" aria-label="Chercher dans mes notes"></label>
+<div id="carnet"></div>
+</div></main>
+
+<main id="v-options" class="vue" hidden><div class="large">
+<h1 style="margin-bottom:22px">Réglages</h1>
+<section class="reg"><h2>Livre « Jésus-Christ »</h2><div>
+<p id="etatlivre">Le livre n’est pas encore ajouté sur cet appareil.</p>
+<progress id="avance" max="1" value="0" hidden></progress>
+<div id="reglivre" style="width:100%"></div><button class="b2" id="retirelivre" hidden>Retirer le livre de cet appareil</button>
+</div></section>
+<section class="reg"><h2>Lecture à l’écran</h2><div>
+<label for="taille">Taille du texte<input id="taille" type="range" min="16" max="30" step="1"></label>
+<div class="seg" role="group" aria-label="Couleurs"><button data-mode="auto">Automatique</button><button data-mode="clair">Clair</button><button data-mode="sombre">Sombre</button></div>
+</div></section>
+<section class="reg"><h2>Lecture à voix haute</h2><div>
+<label for="voix">Voix<select id="voix"></select></label>
+<label for="vitesse"><span>Vitesse : <span id="vaff">1</span></span><input id="vitesse" type="range" min="0.7" max="1.5" step="0.05"></label>
+<button class="b2" id="essai"><svg class="ic"><use href="#i-play"/></svg>Écouter un exemple</button>
+<p class="pt">Les voix sont celles de votre appareil. Une voix de meilleure qualité peut souvent être téléchargée dans ses réglages d’accessibilité ou de synthèse vocale.</p>
+</div></section>
+<section class="reg"><h2>Rappel quotidien</h2><div>
+<label for="heure">Heure de lecture<input id="heure" type="time"></label>
+<button class="b2" id="ics">Ajouter les 365 lectures à mon agenda</button>
+<p class="pt">Le fichier s’ouvre avec l’agenda du téléphone ou de l’ordinateur. Chaque jour, le rappel indique le passage à lire.</p>
+</div></section>
+<section class="reg"><h2>Sauvegarde</h2><div>
+<p id="ousauve">Vos notes, vos audios et votre progression sont gardés dans ce navigateur. Faites une sauvegarde de temps en temps, et avant de changer d’appareil.</p>
+<div class="rang"><button class="b2" id="sauver">Sauvegarder tout</button><button class="b2" id="restaurer">Restaurer</button></div>
+</div></section>
+<section class="reg" data-inst hidden><h2>Installer</h2><div class="guide"></div></section>
+<section class="reg"><h2>À propos</h2><div>
+<p>Plan « La vie de Jésus en 365 jours 2027 », Église adventiste, Secteur Nord-Ouest Basse-Terre, programme UneVoix27. Les 21 lectures corrigées par rapport au plan imprimé sont signalées dans la liste et le jour même.</p>
+<p>Évangiles : Bible Louis Segond 1910, domaine public. Polices Figtree et Literata (licence OFL). Lecture du PDF : pdf.js (licence Apache 2.0).</p>
+</div></section>
+<input type="file" id="fichierlivre" accept="application/pdf,.pdf" hidden><input type="file" id="fichiersauv" accept="application/json,.json" hidden>
+</div></main>
+
+<style>
+#lecteur{position:fixed;z-index:19;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--nuit);color:#fff;padding:8px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
+#lecteur button{color:#fff;padding:0;width:44px;display:grid;place-items:center}
+#lecteur .jeu{background:var(--or);color:#1d1602;border-radius:50%}
+#lecteur .txt{width:auto;padding:0 8px;font-weight:650;font-variant-numeric:tabular-nums;font-size:14px}
+#lecteur div{display:flex;align-items:center}
+#quoi{font-size:14px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#lecteur i{position:absolute;left:0;top:0;height:3px;background:var(--or);width:0}
+#outils{position:fixed;z-index:21;left:0;right:0;margin-inline:auto;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px;display:flex;max-width:calc(100vw - 16px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#outils button{font-size:14px;font-weight:600;padding:0 10px;white-space:nowrap}
+#bulle{position:fixed;z-index:30;left:0;right:0;margin-inline:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);display:flex;gap:8px;align-items:center}
+#bulle button{font-weight:700;text-decoration:underline;min-height:32px}
+@media(min-width:900px){#lecteur{left:104px;bottom:0;padding:12px 24px}#outils{bottom:90px}}
+</style>
+<div id="outils" role="toolbar" aria-label="Passage choisi" hidden><button data-o="ici">Écouter d’ici</button><button data-o="marque">Surligner</button><button data-o="note">Noter</button><button data-o="copie">Copier</button></div>
+<div id="lecteur" role="region" aria-label="Lecture à voix haute" hidden><i></i>
+<div><button id="pav" aria-label="Phrase précédente"><svg class="ic"><use href="#i-ar"/></svg></button><button id="pjeu" class="jeu" aria-label="Pause"><svg class="ic"><use href="#i-pause"/></svg></button><button id="pap" aria-label="Phrase suivante"><svg class="ic"><use href="#i-av"/></svg></button></div>
+<div id="quoi"></div>
+<div><button id="pvit" class="txt" aria-label="Vitesse">1×</button><button id="psom" class="txt" aria-label="Minuterie de sommeil"><svg class="ic"><use href="#i-lune"/></svg></button><button id="pfin" aria-label="Arrêter la lecture"><svg class="ic"><use href="#i-x"/></svg></button></div>
+</div>
+<div id="bulle" role="status" hidden></div>
+
+<script src="paysages.js"></script>
+<script src="livre.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

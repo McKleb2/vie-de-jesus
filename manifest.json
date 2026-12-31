@@ -1,0 +1,61 @@
+{
+ "id": "./",
+ "name": "La vie de Jésus en 365 jours",
+ "short_name": "Vie de Jésus",
+ "description": "Lisez, écoutez et méditez chaque jour la vie de Jésus, tout au long de 2027.",
+ "lang": "fr",
+ "dir": "ltr",
+ "categories": [
+  "books",
+  "education",
+  "lifestyle"
+ ],
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b2a26",
+ "theme_color": "#0b2a26",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "captures/accueil.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Page d'accueil"
+  },
+  {
+   "src": "captures/lecture.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Lecture du jour"
+  },
+  {
+   "src": "captures/ordinateur.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Sur ordinateur"
+  }
+ ]
+}

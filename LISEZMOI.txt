@@ -1,0 +1,16 @@
+LA VIE DE JÉSUS EN 365 JOURS - mise en ligne sur GitHub Pages
+
+1. Décompressez le fichier .zip.
+2. Sur github.com : bouton « + », puis « New repository ». Nom : vie-de-jesus. Choisissez « Public », puis « Create repository ».
+3. Sur la page du dépôt : « uploading an existing file ». Glissez TOUT LE CONTENU du dossier décompressé
+   (fichiers et sous-dossiers captures, fonts, lib), puis « Commit changes ».
+   Le fichier index.html doit se trouver à la racine, pas dans un sous-dossier.
+4. Settings > Pages > Source : « Deploy from a branch ». Branche : main, dossier : / (root), puis « Save ».
+5. Après une à deux minutes, l'adresse est : https://VOTRE-COMPTE.github.io/vie-de-jesus/
+
+C'est ce lien qu'il faut partager. La page d'accueil guide ensuite chacun pour l'installation.
+
+MISES À JOUR : remplacez les fichiers dans le dépôt et changez le numéro « vie-jesus-4 » en haut de sw.js.
+Le livre « Jésus-Christ » n'est pas inclus : sa licence n'autorise pas la redistribution. Ne le déposez pas dans le dépôt.
+Chacun l'ajoute depuis l'application, à partir du site officiel egwwritings.org.
+Évangiles : Louis Segond 1910, domaine public.
