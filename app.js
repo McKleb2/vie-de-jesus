@@ -224,7 +224,8 @@ function pistes(j) {
 function va(n, garde) {
   if (n < 0 || n > 364) return;
   sauveNote(); if (!garde) arrete();
-  R.vu || (R.vu = 1, garderR()); libre = null; cur = n; montre('jour'); affiche(); scrollTo(0, 0);
+  try { sessionStorage.setItem('lecture', '1'); } catch {}
+  libre = null; cur = n; montre('jour'); affiche(); scrollTo(0, 0);
   history.replaceState(null, '', n === auj ? '#jour' : '#j-' + plan[n].d);
 }
 function marqueLu(v) { const j = jr(plan[cur].d); if (v) j.lu = j.lu || Date.now(); else delete j.lu; garder(j.d).catch(plein); boutonsLu(plan[cur]); semaine(); avis(plan[cur]); }
@@ -599,7 +600,7 @@ function vueAccueil() {
 const jourMois = n => { const t = dt(plan[n].d); return `${t.getDate() === 1 ? '1er' : t.getDate()} ${MOIS[t.getMonth()]}`; };
 const glisse = k => $('etapes').scrollBy({ left: k * Math.max(316, $('etapes').clientWidth * .7), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 $('et-av').onclick = () => glisse(-1); $('et-ap').onclick = () => glisse(1);
-document.querySelectorAll('[data-commence]').forEach(b => b.onclick = () => { R.vu = 1; garderR(); va(auj); });
+document.querySelectorAll('[data-commence]').forEach(b => b.onclick = () => va(auj));
 document.querySelectorAll('[data-aller]').forEach(b => b.onclick = () => document.querySelector(`nav [data-vue=${b.dataset.aller}]`).click());
 
 /* ---------- Réglages et navigation ---------- */
@@ -615,7 +616,10 @@ $('vitesse').oninput = e => vitesse(+e.target.value);
 $('voix').onchange = e => { R.voix = e.target.value; garderR(); };
 $('heure').onchange = e => { if (e.target.value) { R.heure = e.target.value; garderR(); } };
 $('essai').onclick = () => { arrete(); tais(); setTimeout(() => dire(ev.Jean[2][15]).catch(() => bulle('Aucune voix ne répond sur cet appareil.')), 80); };
+/* La première ouverture montre l'accueil : une fois dans le navigateur, une fois dans l'application installée. */
+const cleVu = () => installee() ? 'vuApp' : 'vuWeb';
 function montre(v) {
+  if (vue === 'accueil' && v !== 'accueil' && !R[cleVu()]) { R[cleVu()] = 1; garderR(); }
   if (v !== 'jour') sauveNote();
   vue = v; document.querySelectorAll('.vue').forEach(m => m.hidden = m.id !== 'v-' + v); choisir(null);
   document.querySelectorAll('nav button').forEach(b => b.dataset.vue === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -633,9 +637,10 @@ addEventListener('keydown', e => {
   if (e.target.matches('input,textarea,select,audio') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || vue !== 'jour') return;
   if (e.key === 'ArrowLeft') va(cur - 1); if (e.key === 'ArrowRight') va(cur + 1); if (e.key === 'Escape') choisir(null);
 });
-function route() {
+function route(debut) {
   const h = location.hash.slice(1), m = h.match(/^j-(\d\d-\d\d)$/), n = m ? plan.findIndex(j => j.d === m[1]) : -1;
-  if (n >= 0) return va(n); if (['accueil', 'plan', 'livres', 'notes', 'options'].includes(h)) return montre(h); if (h !== 'jour' && !R.vu) return montre('accueil'); if (cur !== auj) va(auj); else montre('jour');
+  if (n >= 0) return va(n); let enLecture = null; try { enLecture = sessionStorage.getItem('lecture'); } catch {}
+  if (debut === true && !R[cleVu()] && !enLecture) return montre('accueil'); if (['accueil', 'plan', 'livres', 'notes', 'options'].includes(h)) return montre(h); if (cur !== auj) va(auj); else montre('jour');
 }
 /* ---------- Installation sur l'appareil ---------- */
 const ADRESSE = ''; // adresse du site une fois en ligne, par ex. 'https://compte.github.io/vie-de-jesus/'
@@ -682,7 +687,7 @@ vueInstall();
   } catch { $('v-jour').hidden = false; $('section').textContent = 'Le plan n’a pas pu être chargé. Vérifiez la connexion, puis rouvrez l’application.'; return; }
   const [r, js, so, li] = await Promise.all([lire('kv', 'reglages'), tous('jours'), tous('audio'), lire('kv', 'livre')]);
   Object.assign(R, r); js.forEach(j => jours[j.d] = j); sons = so.sort((a, b) => a.t - b.t); livre = li || null;
-  calcAuj(); cur = auj; applique(); chargeVoix(); if (synth) synth.onvoiceschanged = chargeVoix; etatLivre(); affiche(); route(); addEventListener('hashchange', route);
+  calcAuj(); cur = auj; applique(); chargeVoix(); if (synth) synth.onvoiceschanged = chargeVoix; etatLivre(); affiche(); route(true); addEventListener('hashchange', () => route());
   try { navigator.storage?.persist?.(); } catch {}
   if (self.claude?.use) { relier(); cap('downloads').then(x => dl = x); cap('tts').then(x => { tts = x; chargeVoix(); }); }
   else if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -10,7 +10,7 @@ LA VIE DE JÉSUS EN 365 JOURS - mise en ligne sur GitHub Pages
 
 C'est ce lien qu'il faut partager. La page d'accueil guide ensuite chacun pour l'installation.
 
-MISES À JOUR : remplacez les fichiers dans le dépôt et changez le numéro « vie-jesus-5 » en haut de sw.js.
+MISES À JOUR : remplacez les fichiers dans le dépôt et changez le numéro « vie-jesus-6 » en haut de sw.js.
 Le livre « Jésus-Christ » n'est pas inclus : sa licence n'autorise pas la redistribution. Ne le déposez pas dans le dépôt.
 Chacun l'ajoute depuis l'application, à partir du site officiel egwwritings.org.
 Évangiles : Louis Segond 1910, domaine public.
