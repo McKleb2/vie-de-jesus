@@ -94,10 +94,10 @@ function calcAuj() {
 }
 
 /* ---------- Page du jour ---------- */
-let segs = [], items = [], sel = null;
+let segs = [], items = [];
 const phrases = t => {
   const o = [];
-  for (const p of t.match(/[^.!?…]+(?:[.!?…]+(?:\u00a0»)*|$)\s*/g) || [t]) {
+  for (const p of t.match(/[.!?…]*[^.!?…]+(?:[.!?…]+(?:\u00a0»)*|$)\s*/g) || [t]) {
     let q = p; const d = o[o.length - 1];
     if (d && (d.length < 25 || p.trim().length < 12 || /^[a-zà-ÿ]/.test(p)) && d.length + p.length < 240) { o[o.length - 1] += p; continue; }
     while (q.length > 260) { let k = Math.max(q.lastIndexOf('; ', 240), q.lastIndexOf(', ', 240)); if (k < 60) k = q.lastIndexOf(' ', 240); if (k < 1) break; o.push(q.slice(0, k + 2)); q = q.slice(k + 2); }
@@ -106,10 +106,9 @@ const phrases = t => {
   return o;
 };
 const seg = (t, r) => phrases(t).map(p => `<span data-k="${segs.push({ x: p, r }) - 1}">${ech(p)}</span>`).join('');
-function corps(R_, marques) {
+function corps(R_) {
   segs = []; items = []; let h = '';
-  const ids = new Set(marques.map(m => m.id)), txt = new Set(marques.filter(m => m.id.startsWith('JC')).map(m => m.x));
-  const item = (id, x, f) => { items.push({ id, x, k: segs.length }); const i = items.length - 1, c = f(); return `<span class="v${ids.has(id) || txt.has(x) ? ' m' : ''}" data-i="${i}" tabindex="0" role="button">${c}</span>`; };
+  const item = (id, x, f) => { items.push({ id, x, k: segs.length }); const i = items.length - 1, c = f(); return `<span class="v" data-i="${i}" tabindex="0" role="button">${c}</span>`; };
   for (const r of R_) {
     if (r[0] === 'JC' && !livre) { h += `<section><h2>${ech(nomRef(r))}</h2>${obtenir(r)}</section>`; continue; }
     const nom = nomRef(r); segs.push({ x: ditRef(r), r: nom });
@@ -134,7 +133,7 @@ function corps(R_, marques) {
 }
 function rendTexte(j) {
   $('texte2').innerHTML = '';
-  $('texte').innerHTML = corps(j.r, jr(j.d).m || []) + `<div class="finl"><button class="b" data-fini>${ic('ok')}<span></span></button>${cur < 364 ? `<button class="b2" data-suite>${ech(maj(nomJour(plan[cur + 1].d)))}${ic('av')}</button>` : ''}</div>`;
+  $('texte').innerHTML = corps(j.r) + (items.length && !Object.values(jours).some(x => x.m?.length) ? '<p class="astuce">Touchez un verset, ou sélectionnez quelques mots, pour les surligner en couleur.</p>' : '') + `<div class="finl"><button class="b" data-fini>${ic('ok')}<span></span></button>${cur < 364 ? `<button class="b2" data-suite>${ech(maj(nomJour(plan[cur + 1].d)))}${ic('av')}</button>` : ''}</div>`;
 }
 
 /* ---------- Livres : lecture libre ---------- */
@@ -150,7 +149,7 @@ function ouvreLibre(k) {
   const S = suiteLibre(), n = S.findIndex(x => x.b + ' ' + x.c === k); if (n < 0) return;
   sauveNote(); arrete(); choisir(null); libre = k; if (vue !== 'livres') montre('livres'); vueLivres(); $('texte').innerHTML = '';
   const s = S[n], av = S[n - 1], ap = S[n + 1], bt = (x, i) => x && x.b === s.b ? `<button class="b2" data-lib="${x.b} ${x.c}">${i < 0 ? ic('ar') : ''}${ech(x.nom)}${i > 0 ? ic('av') : ''}</button>` : '';
-  $('texte2').innerHTML = corps([s.r], Object.values(jours).flatMap(j => j.m || [])) + `<div class="finl">${bt(av, -1)}${bt(ap, 1)}</div>`;
+  $('texte2').innerHTML = corps([s.r]) + `<div class="finl">${bt(av, -1)}${bt(ap, 1)}</div>`; peintTout();
   if (s.b !== 'JC') $('texte2').querySelector('h2').textContent = s.nom;
   $('ecouter2').hidden = !segs.length; scrollTo(0, 0);
 }
@@ -205,12 +204,12 @@ function avis(j) {
   a.innerHTML = h; a.hidden = !h;
 }
 function affiche() {
-  const j = plan[cur]; sel = null; $('outils').hidden = true;
+  const j = plan[cur]; choix = []; parSelection = false; $('outils').hidden = true;
   paysage($('scene'), j);
   $('date').textContent = `${maj(nomJour(j.d))} · jour ${cur + 1} sur 365`;
   $('refs').innerHTML = j.r.map((r, i) => `<span>${ech(nomRef(r))}${i < j.r.length - 1 ? ' ;' : ''}</span>`).join(' ');
   $('veille').disabled = !cur; $('demain').disabled = cur === 364;
-  rendTexte(j);
+  rendTexte(j); peintTout();
   const mots = segs.reduce((n, s) => n + s.x.split(/\s+/).length, 0);
   $('section').textContent = j.s + (mots > 25 ? ` · environ ${Math.max(1, Math.round(mots / 150))} min à voix haute` : '');
   $('ecouter').hidden = !segs.length;
@@ -250,31 +249,130 @@ document.addEventListener('visibilitychange', () => {
 function ajouteNote(t) { const n = $('note'); n.value = (n.value.trim() ? n.value.trimEnd() + '\n\n' : '') + t; noteD = plan[cur].d; sauveNote(); n.focus(); n.setSelectionRange(n.value.length, n.value.length); n.scrollIntoView({ block: 'center' }); }
 $('pistes').onclick = e => { const b = e.target.closest('button'); if (b) ajouteNote(b.textContent + '\u00a0: '); };
 
-/* Choix d'un verset ou d'un paragraphe */
-const jSel = () => plan[libre ? jourDe(items[sel].id) : cur].d, memeM = (m, it) => m.id === it.id || (it.id.startsWith('JC') && m.x === it.x);
-function choisir(el) {
-  document.querySelector('.v.sel')?.classList.remove('sel');
-  if (!el || sel === +el.dataset.i) { sel = null; $('outils').hidden = true; return; }
-  sel = +el.dataset.i; el.classList.add('sel');
-  const m = (jr(jSel()).m || []).some(x => memeM(x, items[sel]));
-  $('outils').querySelector('[data-o=marque]').textContent = m ? 'Effacer le surlignage' : 'Surligner'; $('outils').hidden = false;
-  $('outils').style.marginBottom = $('lecteur').hidden ? '' : '66px';
+/* ---------- Choix d'un passage et surlignage ----------
+   On touche un verset ou un paragraphe entier, ou on sélectionne les mots voulus.
+   Un surlignage : { id, x: texte, c: couleur, a: position dans le verset, av: mots qui précèdent }. */
+const COUL = { j: 'jaune', v: 'vert', b: 'bleu', r: 'rose' };
+const zone = () => $(libre ? 'texte2' : 'texte');
+const elItem = i => zone().querySelector(`.v[data-i="${i}"]`);
+const jourItem = i => plan[libre ? jourDe(items[i].id) : cur].d;
+const nomItem = id => id.replace(/^JC (\d+) · \d+$/, 'Jésus-Christ, p. $1');
+let choix = [], outilT;
+
+function place(m, it) {
+  if (m.id === it.id && m.a !== undefined && it.x.substr(m.a, m.x.length) === m.x) return m.a;
+  if (m.id !== it.id && !(it.id.startsWith('JC') && m.id.startsWith('JC') && Math.abs(parseInt(m.id.slice(3)) - parseInt(it.id.slice(3))) < 2)) return -1;
+  if (m.av) { const k = it.x.indexOf(m.av + m.x); if (k >= 0) return k + m.av.length; if (m.id !== it.id) return -1; }
+  return m.id === it.id || m.x.length > 20 ? it.x.indexOf(m.x) : -1;
 }
+/* Surlignages présents dans un verset, tous jours confondus (deux jours peuvent partager une page). */
+function marquesDe(i) {
+  const o = [], it = items[i], g = it.id.split('.')[0].split(' · ')[0];
+  for (const d in jours) for (const m of jours[d].m || []) {
+    if (it.id[0] === 'J' && it.id[1] === 'C' ? !m.id.startsWith('JC') : m.id.split('.')[0] !== g) continue;
+    const a = place(m, it); if (a >= 0) o.push({ d, m, a, b: a + m.x.length, c: COUL[m.c] ? m.c : 'j' });
+  }
+  return o.sort((x, y) => x.a - y.a);
+}
+function peint(i) {
+  const el = elItem(i); if (!el) return; const L = marquesDe(i); let off = 0;
+  if (!L.length && !el.querySelector('mark')) return;
+  el.querySelectorAll('[data-k]').forEach(s => {
+    const t = s.textContent, f = off + t.length; let h = '', p = off;
+    for (const m of L) { const a = Math.max(m.a, p), b = Math.min(m.b, f); if (b <= a) continue; h += ech(t.slice(p - off, a - off)) + `<mark class="c-${m.c}" data-a="${m.a}" data-b="${m.b}">${ech(t.slice(a - off, b - off))}</mark>`; p = b; }
+    s.innerHTML = h + ech(t.slice(p - off)); off = f;
+  });
+}
+const peintTout = () => { if (Object.values(jours).some(j => j.m?.length)) items.forEach((_, i) => peint(i)); };
+
+function montreOutils() {
+  const O = $('outils'); O.hidden = !choix.length; if (O.hidden) return;
+  const la = choix.flatMap(z => marquesDe(z.i).filter(m => m.a < z.b && m.b > z.a)), c = la.length && la.every(m => m.c === la[0].c) ? la[0].c : '';
+  O.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+  O.querySelector('[data-o=efface]').hidden = !la.length;
+  O.style.marginBottom = $('lecteur').hidden ? '' : '66px';
+}
+function choisir(el, mk) {
+  document.querySelectorAll('.v.sel').forEach(x => x.classList.remove('sel'));
+  const i = el ? +el.dataset.i : -1, z = el && (mk ? { i, a: +mk.dataset.a, b: +mk.dataset.b } : { i, a: 0, b: items[i].x.length });
+  const meme = z && choix.length === 1 && choix[0].i === z.i && choix[0].a === z.a && choix[0].b === z.b;
+  choix = z && !meme ? [z] : [];
+  if (choix.length && !mk) el.classList.add('sel');
+  montreOutils();
+}
+/* Mots sélectionnés à la souris ou au doigt, sur un ou plusieurs versets. */
+function lisSelection() {
+  const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null;
+  const r = s.getRangeAt(0), Z = zone(); if (!Z.contains(r.startContainer) && !Z.contains(r.endContainer)) return null;
+  const o = [], mot = /[\p{L}\p{N}]/u;
+  Z.querySelectorAll('.v').forEach(el => {
+    if (!r.intersectsNode(el)) return; const i = +el.dataset.i, x = items[i].x; let off = 0, a = -1, b = -1;
+    el.querySelectorAll('[data-k]').forEach(k => {
+      const n = k.textContent.length;
+      if (r.intersectsNode(k)) {
+        const p = (c, q) => { const t = document.createRange(); t.selectNodeContents(k); t.setEnd(c, q); return t.toString().length; };
+        const u = k.contains(r.startContainer) ? p(r.startContainer, r.startOffset) : 0, v = k.contains(r.endContainer) ? p(r.endContainer, r.endOffset) : n;
+        if (v > u) { if (a < 0) a = off + u; b = off + v; }
+      }
+      off += n;
+    });
+    if (a < 0) return;
+    while (a < b && /\s/.test(x[a])) a++; while (b > a && /\s/.test(x[b - 1])) b--;
+    if (b <= a) return;
+    while (a > 0 && mot.test(x[a]) && mot.test(x[a - 1])) a--; while (b < x.length && mot.test(x[b - 1]) && mot.test(x[b])) b++;
+    o.push({ i, a, b });
+  });
+  return o.length ? o : null;
+}
+let parSelection = false, surOutils = false;
+document.addEventListener('selectionchange', () => {
+  clearTimeout(outilT);
+  if (vue !== 'jour' && vue !== 'livres') return;
+  const z = lisSelection();
+  if (z) { document.querySelectorAll('.v.sel').forEach(x => x.classList.remove('sel')); choix = z; parSelection = true; montreOutils(); }
+  else if (parSelection) outilT = setTimeout(() => { if (surOutils || lisSelection()) return; parSelection = false; choix = []; montreOutils(); }, 250);
+});
+$('outils').onpointerdown = e => { surOutils = true; e.preventDefault(); };
+addEventListener('pointerup', () => setTimeout(() => surOutils = false, 400));
+addEventListener('pointercancel', () => surOutils = false);
+
+function surligne(Z, c) {
+  const avantM = {}, touche = new Set(), note = d => { if (!(d in avantM)) avantM[d] = JSON.stringify(jr(d).m || []); touche.add(d); };
+  for (const z of Z) {
+    const it = items[z.i]; let { a, b } = z;
+    const pose = (d, a, b, c) => { while (a < b && /\s/.test(it.x[a])) a++; while (b > a && /\s/.test(it.x[b - 1])) b--; if (b > a) { const j = jr(d); (j.m = j.m || []).push({ id: it.id, x: it.x.slice(a, b), c, a, av: it.x.slice(Math.max(0, a - 24), a) }); } };
+    for (const m of marquesDe(z.i)) {
+      if (m.b <= z.a || m.a >= z.b) continue;
+      note(m.d); jr(m.d).m = jr(m.d).m.filter(x => x !== m.m);
+      if (m.c === c) { a = Math.min(a, m.a); b = Math.max(b, m.b); }
+      else { pose(m.d, m.a, z.a, m.c); pose(m.d, z.b, m.b, m.c); }
+    }
+    if (c) { const d = jourItem(z.i); note(d); pose(d, a, b, c); }
+  }
+  const fini = () => { for (const d of touche) { const j = jr(d); if (j.m && !j.m.length) delete j.m; garder(d).catch(plein); } Z.forEach(z => peint(z.i)); };
+  fini();
+  if (!c) bulle('Surlignage effacé.', 'Annuler', () => { for (const d in avantM) jr(d).m = JSON.parse(avantM[d]); touche.forEach(d => { if (!jr(d).m.length) delete jr(d).m; garder(d).catch(plein); }); items.forEach((_, i) => peint(i)); });
+}
+
 $('texte').onclick = $('texte2').onclick = e => {
   if (e.target.closest('.obtenir')) return;
   if (e.target.closest('[data-fini]')) return bascule();
   if (e.target.closest('[data-suite]')) return va(cur + 1);
-  if (String(getSelection())) return;
-  choisir(e.target.closest('.v'));
+  if (String(getSelection()) || parSelection) return;
+  choisir(e.target.closest('.v'), e.target.closest('mark'));
 };
 $('texte').onkeydown = $('texte2').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('v')) { e.preventDefault(); choisir(e.target); } };
 $('outils').onclick = async e => {
-  const o = e.target.dataset.o, it = items[sel]; if (!o || !it) return;
-  const el = document.querySelector('.v.sel'), nom = it.id.replace(/^JC (\d+) · \d+$/, 'Jésus-Christ, p. $1'), dS = jSel(); choisir(null);
-  if (o === 'ici') lance(it.k);
-  if (o === 'marque') { const j = jr(dS), k = (j.m || []).findIndex(x => memeM(x, it)); if (k < 0) (j.m = j.m || []).push({ id: it.id, x: it.x }); else j.m.splice(k, 1); el.classList.toggle('m', k < 0); garder(j.d).catch(plein); }
-  if (o === 'note') { if (libre) va(plan.findIndex(j => j.d === dS)); ajouteNote(`${nom}\u00a0: `); }
-  if (o === 'copie') { try { await navigator.clipboard.writeText(`« ${it.x.replace(/«\u00a0/g, '“').replace(/\u00a0»/g, '”')} »\n${nom}`); bulle('Passage copié.'); } catch { bulle('La copie est refusée ici.'); } }
+  const b = e.target.closest('button'), Z = choix; if (!b || !Z.length) return;
+  const o = b.dataset.o, it = items[Z[0].i], dS = jourItem(Z[0].i), fin = items[Z[Z.length - 1].i];
+  const cite = Z.map(z => items[z.i].x.slice(z.a, z.b)).join(' '), entier = Z.length === 1 && Z[0].a === 0 && Z[0].b === it.x.length;
+  const nom = nomItem(it.id) + (fin === it || it.id.startsWith('JC') ? '' : '–' + fin.id.split('.')[1]);
+  parSelection = false; surOutils = false; try { getSelection().removeAllRanges(); } catch {} choisir(null);
+  if (b.dataset.c) surligne(Z, b.dataset.c);
+  if (o === 'efface') surligne(Z, '');
+  if (o === 'ici') { let k = it.k, f = 0; while (k + 1 < segs.length && segs[k + 1].r === segs[k].r && f + segs[k].x.length <= Z[0].a) f += segs[k++].x.length; lance(k); }
+  if (o === 'note') { if (libre) va(plan.findIndex(j => j.d === dS)); ajouteNote(entier ? `${nom}\u00a0: ` : `« ${cite} » (${nom})\n`); }
+  if (o === 'copie') { try { await navigator.clipboard.writeText(`« ${cite.replace(/«\u00a0/g, '“').replace(/\u00a0»/g, '”')} »\n${nom}`); bulle('Passage copié.'); } catch { bulle('La copie est refusée ici.'); } }
 };
 
 /* ---------- Lecture à voix haute ---------- */
@@ -411,12 +509,19 @@ $('allerauj').onclick = () => va(auj);
 document.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) va(+b.dataset.n); });
 
 /* ---------- Carnet ---------- */
+let filtre = '';
+const parLivre = (a, b) => a.id.localeCompare(b.id, 'fr', { numeric: true }) || (a.a || 0) - (b.a || 0);
+$('filtres').onclick = e => { const b = e.target.closest('button'); if (b) { filtre = b.dataset.f; vueNotes(); } };
 function vueNotes() {
+  const nb = {}; Object.values(jours).forEach(j => (j.m || []).forEach(m => { const c = COUL[m.c] ? m.c : 'j'; nb[c] = (nb[c] || 0) + 1; }));
+  if (filtre && !nb[filtre]) filtre = '';
+  $('filtres').hidden = !Object.keys(nb).length;
+  $('filtres').innerHTML = `<button data-f="" aria-pressed="${!filtre}">Tout</button>` + Object.keys(COUL).filter(c => nb[c]).map(c => `<button data-f="${c}" aria-pressed="${filtre === c}"><i class="c-${c}"></i>${maj(COUL[c])} (${nb[c]})</button>`).join('');
   const q = plat($('qn').value.trim()); urls.forEach(u => URL.revokeObjectURL(u)); urls = []; let h = '';
   plan.forEach((j, n) => {
-    const x = jr(j.d), s = sons.filter(a => a.d === j.d); if (!x.note && !s.length && !x.m?.length) return;
+    const x0 = jr(j.d), M = [...(x0.m || [])].filter(m => !filtre || (COUL[m.c] ? m.c : 'j') === filtre).sort(parLivre), x = filtre ? { m: M } : { ...x0, m: M }, s = filtre ? [] : sons.filter(a => a.d === j.d); if (!x.note && !s.length && !M.length) return;
     if (q && !plat((x.note || '') + ' ' + refs(j) + ' ' + nomJour(j.d) + ' ' + (x.m || []).map(m => m.x).join(' ')).includes(q)) return;
-    h += `<section class="carnet"><h2><button data-n="${n}">${ech(maj(nomJour(j.d)))}</button></h2><div class="pt">${ech(refs(j))}</div>${(x.m || []).map(m => `<blockquote>${ech(m.x)} <span class="pt">${ech(m.id.replace(/^JC (\d+) · \d+$/, 'Jésus-Christ, p. $1'))}</span></blockquote>`).join('')}${x.note ? `<p>${ech(x.note)}</p>` : ''}${s.map(blocSon).join('')}</section>`;
+    h += `<section class="carnet"><h2><button data-n="${n}">${ech(maj(nomJour(j.d)))}</button></h2><div class="pt">${ech(refs(j))}</div>${(x.m || []).map(m => `<blockquote class="c-${COUL[m.c] ? m.c : 'j'}">${ech(m.x)} <span>${ech(nomItem(m.id))}</span></blockquote>`).join('')}${x.note ? `<p>${ech(x.note)}</p>` : ''}${s.map(blocSon).join('')}</section>`;
   });
   $('carnet').innerHTML = h || `<p>${q ? 'Aucune note ne contient ces mots.' : 'Vos notes écrites, vos notes audio et vos passages surlignés se rangeront ici, jour après jour.'}</p>${q ? '' : `<button class="b" data-n="${auj}">Ouvrir la lecture du jour</button>`}`;
 }
@@ -432,7 +537,7 @@ async function enregistreFichier(nom, blob) {
 }
 $('exptxt').onclick = () => {
   let t = 'LA VIE DE JÉSUS EN 365 JOURS\nMon carnet\n';
-  plan.forEach(j => { const x = jr(j.d); if (x.note || x.m?.length) t += `\n${maj(nomJour(j.d))}\n${refs(j)}\n${(x.m || []).map(m => `« ${m.x} » (${m.id.replace(/ · \d+$/, '')})\n`).join('')}${x.note ? x.note + '\n' : ''}`; });
+  plan.forEach(j => { const x = jr(j.d); if (x.note || x.m?.length) t += `\n${maj(nomJour(j.d))}\n${refs(j)}\n${(x.m || []).map(m => `« ${m.x} » (${nomItem(m.id)}, surligné en ${COUL[m.c] || 'jaune'})\n`).join('')}${x.note ? x.note + '\n' : ''}`; });
   enregistreFichier('Mon carnet 2027.txt', new Blob([t], { type: 'text/plain' }));
 };
 const b64 = b => new Promise((ok, non) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = non; r.readAsDataURL(b); });
@@ -525,7 +630,7 @@ document.querySelector('nav').onclick = e => {
 };
 $('veille').onclick = () => va(cur - 1); $('demain').onclick = () => va(cur + 1); $('lu').onclick = bascule;
 addEventListener('keydown', e => {
-  if (e.target.matches('input,textarea,select,audio') || e.ctrlKey || e.metaKey || e.altKey || vue !== 'jour') return;
+  if (e.target.matches('input,textarea,select,audio') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || vue !== 'jour') return;
   if (e.key === 'ArrowLeft') va(cur - 1); if (e.key === 'ArrowRight') va(cur + 1); if (e.key === 'Escape') choisir(null);
 });
 function route() {
